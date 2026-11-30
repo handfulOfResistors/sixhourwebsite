@@ -181,6 +181,106 @@ p{margin:0}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .gallery div{aspect-ratio:4/3;border:2px dashed #b9c4b4;border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-weight:600;background:repeating-linear-gradient(135deg,#f3eedf 0 14px,#f8f4e8 14px 28px)}
 @media (max-width:760px){.gallery{grid-template-columns:1fr}}
+
+/* ---- Map price estimator ---- */
+.est-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;margin-top:40px;align-items:start}
+.est-mapcol{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.est-search{display:flex;flex-wrap:wrap;gap:8px}
+.est-search input{flex:1 1 220px;min-width:0;min-height:50px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:17px var(--body);color:var(--ink);background:var(--cream)}
+.est-search input:focus{outline:2px solid var(--grass);outline-offset:0}
+.est-btn{min-height:50px;padding:0 20px;border-radius:999px;border:0;background:var(--deep);color:#fff;font:700 16px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.est-btn.light{background:transparent;color:var(--deep);border:1.5px solid var(--deep)}
+.est-btn svg{width:18px;height:18px}
+.est-status{min-height:22px;margin-top:8px;font-size:15px;color:var(--muted)}
+.est-mapwrap{position:relative;margin-top:4px}
+.est-map{position:relative;z-index:0;height:460px;border-radius:16px;overflow:hidden;background:#24352b;cursor:crosshair}
+.est-map .leaflet-container,.est-map.leaflet-container{cursor:crosshair;font:13px var(--body)}
+.est-hint{position:absolute;z-index:1;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);pointer-events:none;background:rgba(15,48,64,.9);color:#fff;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:600;text-align:center;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.est-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.est-tool{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--deep);background:#fff;color:var(--deep);font:600 15px var(--body);cursor:pointer}
+.est-tool.go{background:var(--grass);border-color:var(--grass);color:#fff}
+.est-tool:disabled{opacity:.35;cursor:default}
+.est-panel{position:sticky;top:96px;background:var(--deep);color:#fff;border-radius:22px;padding:24px}
+.est-label{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9fc3b0}
+.est-area{margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.est-area strong{font-family:var(--display);font-size:clamp(40px,5vw,52px);line-height:1;color:var(--accent)}
+.est-area span{font-weight:600;color:#d5e3d9}
+.est-or{margin-top:14px;font-size:15px;color:#b9d2c4}
+.est-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.est-presets button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:7px 13px;font:600 14px/1.25 var(--body);cursor:pointer;text-align:left}
+.est-presets button small{display:block;font-weight:500;font-size:12px;color:#b9d2c4}
+.est-presets button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.est-presets button.on small{color:var(--accent-ink)}
+.est-svc{border:0;margin:20px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:10px}
+.est-svc legend{padding:0;margin-bottom:10px}
+.est-svc label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;cursor:pointer}
+.est-svc input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.est-result{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.est-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0}
+.est-row span{color:#d5e3d9;font-size:15px}
+.est-row b{font-family:var(--display);font-size:24px;white-space:nowrap}
+.est-row b small{font-family:var(--body);font-size:13px;font-weight:500;color:#b9d2c4;margin-left:4px}
+.est-empty{color:#b9d2c4;font-size:15px}
+.est-panel .btn{width:100%;margin-top:18px}
+.est-panel .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.est-fine{margin-top:12px;font-size:13px;color:#9fc3b0;line-height:1.45}
+@media (max-width:900px){.est-grid{grid-template-columns:1fr}.est-panel{position:static}.est-map{height:380px}}
+
+/* ---- Chat assistant (scripted, no backend) ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chat-launch{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--deep);color:#fff;font:700 17px var(--body);cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
+.chat-launch svg{width:26px;height:26px;color:var(--accent);flex:none}
+.chat-launch:hover{filter:brightness(1.12)}
+.chat-launch .pulse{position:absolute;top:8px;left:38px;width:11px;height:11px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 2px var(--deep)}
+.chat-launch .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3ddc84;animation:chatPulse 2s ease-out infinite}
+@keyframes chatPulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+.chat-panel{position:fixed;right:22px;bottom:94px;z-index:41;width:390px;max-width:calc(100vw - 32px);height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--cream);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);transform-origin:bottom right;opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.chat-panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;background:var(--deep);color:#fff}
+.chat-av{position:relative;width:42px;height:42px;font-size:17px;background:#163f52}
+.chat-av i{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 2px var(--deep)}
+.chat-who{flex:1;min-width:0;line-height:1.2}
+.chat-who strong{display:block;font-size:17px}
+.chat-who span{font-size:13px;color:#b9d2c4}
+.chat-icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.chat-icon-btn:hover{background:rgba(255,255,255,.12)}
+.chat-icon-btn svg{width:20px;height:20px}
+.chat-log{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.user{align-self:flex-end;background:var(--grass);color:#fff;border-bottom-right-radius:6px}
+.msg.typing{display:flex;gap:5px;padding:14px 16px}
+.msg.typing span{width:7px;height:7px;border-radius:50%;background:#9aab9f;animation:chatDot 1.1s infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}
+.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes chatDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat-card{align-self:flex-start;max-width:90%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:15px}
+.chat-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.chat-card li{position:relative;padding-left:24px}
+.chat-card li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2.5px solid var(--grass);border-bottom:2.5px solid var(--grass);transform:rotate(-45deg)}
+.chat-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.chat-card dt{color:var(--muted)}
+.chat-card dd{margin:0;font-weight:600}
+.chat-opts{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.chat-opt{display:inline-block;border:1.5px solid var(--grass);background:#fff;color:var(--grass);border-radius:999px;padding:8px 15px;font:600 15px/1.3 var(--body);text-align:left;text-decoration:none;cursor:pointer}
+.chat-opt:hover{background:var(--grass);color:#fff}
+.chat-opt.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chat-opt.primary:hover{filter:brightness(1.05)}
+.chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:16px var(--body);color:var(--ink);background:var(--cream)}
+.chat-form input:focus{outline:2px solid var(--grass);outline-offset:0}
+.chat-form button{width:46px;height:46px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--deep);color:var(--accent);cursor:pointer}
+.chat-form button svg{width:20px;height:20px}
+.chat-note{margin:0;padding:0 12px 10px;background:#fff;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:760px){
+  .chat-launch{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:58px;padding:0;justify-content:center}
+  .chat-launch-txt{display:none}
+  .chat-launch .pulse{left:auto;right:9px}
+  .chat-panel{left:0;right:0;bottom:0;width:100%;max-width:none;height:88vh;height:88dvh;border-radius:22px 22px 0 0}
+  .chat-panel.open ~ .chat-launch{display:none}
+  .chat-note{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.chat-panel,.chat-panel.open{transition:none}.chat-launch .pulse::after,.msg.typing span{animation:none}}
 </style>
 </head>
 <body>
@@ -197,6 +297,7 @@ p{margin:0}
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#estimate">Price estimate</a>
       <a href="#work">Our work</a>
       <a href="#story">About</a>
       <a href="#area">Service area</a>
@@ -221,7 +322,7 @@ p{margin:0}
         <a class="btn btn-primary" href="tel:+18135707804"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1l-2.220 2.200Z"/></svg> Call (813) 570-7804</a>
         <a class="btn btn-ghost" href="sms:+18135707804?&body=Hi%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20lawn."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg> Text for a free quote</a>
       </div>
-      
+      <p class="hero-note">Curious about price? <a href="#estimate">Measure your yard on the map</a> for an instant estimate.</p>
     </div>
     <div class="hero-photo">
       <img src="https://images.unsplash.com/photo-1787080181155-ada01ab07d53?auto=format&fit=crop&w=1100&h=1375&q=70" width="1100" height="1375" alt="Lawn sprinklers watering green grass under trees in warm evening light">
@@ -265,6 +366,46 @@ p{margin:0}
       </article>
     </div>
     <p class="also">Have a lawn or sprinkler problem you can’t figure out? <a href="sms:+18135707804?&body=Hi%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20lawn.">Text us</a> and ask.</p>
+  </div>
+</section>
+
+<section id="estimate" class="section" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Instant estimate</p>
+    <h2 class="h2">Measure your yard, see your price</h2>
+    <p class="lead">Find your home on the satellite map, tap around the edge of your lawn, and get a price range in seconds.</p>
+    <div class="est-grid">
+      <div class="est-mapcol">
+        <form class="est-search" id="estSearch">
+          <input id="estAddr" type="text" autocomplete="street-address" placeholder="Your street address, e.g. 123 Main St, Brandon" aria-label="Your street address">
+          <button class="est-btn" type="submit">Find</button>
+          <button class="est-btn light" id="estLocate" type="button" aria-label="Use my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>
+        </form>
+        <p class="est-status" id="estStatus" aria-live="polite"></p>
+        <div class="est-mapwrap">
+          <div class="est-map" id="estMap" role="application" aria-label="Satellite map. Tap to mark the corners of your lawn."></div>
+          <div class="est-hint" id="estHint">Find your address, then tap the corners of your lawn.</div>
+        </div>
+        <div class="est-tools">
+          <button class="est-tool go" id="estFinish" type="button" disabled>Finish this area</button>
+          <button class="est-tool" id="estUndo" type="button" disabled>Undo</button>
+          <button class="est-tool" id="estClear" type="button" disabled>Clear all</button>
+        </div>
+      </div>
+
+      <aside class="est-panel" aria-label="Your estimate">
+        <p class="est-label">Lawn area</p>
+        <p class="est-area"><strong id="estSqft">0</strong><span>sq ft</span></p>
+        <p class="est-or">Not sure how to draw it? Pick a size instead:</p>
+        <div class="est-presets" id="estPresets"></div>
+        <fieldset class="est-svc" id="estSvc">
+          <legend class="est-label">Services</legend>
+        </fieldset>
+        <div class="est-result" id="estResult" aria-live="polite"></div>
+        <a class="btn btn-primary" id="estSend" href="#" aria-disabled="true">Text me this quote</a>
+        <p class="est-fine">Estimates are a starting point. We confirm the final price in a free quote before any work starts. Sprinkler repairs are priced once we see the problem.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -354,6 +495,522 @@ p{margin:0}
   <a class="btn btn-primary" href="tel:+18135707804">Call</a>
   <a class="btn btn-ghost" href="sms:+18135707804?&body=Hi%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20lawn.">Text</a>
 </div>
+
+<script>
+/* Map price estimator. Leaflet + Esri satellite tiles + OpenStreetMap address search. No API keys. */
+(function(){
+  /* ---- Per-business pricing: EDIT THESE with the owner's real numbers ----
+     price = base + perK * (sq ft / 1000), never below min. Shown as a +/- RANGE band. */
+  var RATES = [
+    {id:'mow',  label:'Mowing, edging & trimming', unit:'per visit',       base:25, perK:5,  min:35, on:true},
+    {id:'fert', label:'Fertilization',             unit:'per application', base:30, perK:6,  min:45},
+    {id:'aer',  label:'Core aeration',             unit:'one time',        base:50, perK:10, min:75}
+  ];
+  var RANGE = 0.15;          // +/- 15% around the calculated price
+  var MAX_SQFT = 60000;      // bigger than this: "we'll quote it personally"
+  var PRESETS = [['Small','under 3,000 sq ft',2500],['Medium','3,000–6,000',4500],['Large','6,000–10,000',8000],['Extra large','10,000+',13000]];
+  var PHONE = '+18135707804';
+  var CENTER = [27.95, -82.46];          // Tampa
+  var VIEWBOX = '-82.95,28.45,-81.95,27.55'; // search bias: Tampa Bay area
+
+  var $ = function(id){ return document.getElementById(id); };
+  var sec = $('estimate'), hint = $('estHint'), status = $('estStatus');
+  var map = null, L = null, done = [], pts = [], dots = [], preview = null, preset = 0, address = '', loading = null;
+
+  /* ---- Build presets + service checkboxes ---- */
+  PRESETS.forEach(function(p){
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span></span><small></small>';
+    b.firstChild.textContent = p[0]; b.lastChild.textContent = p[1];
+    b.addEventListener('click', function(){
+      var on = preset !== p[2];
+      clearShapes(); preset = on ? p[2] : 0; update();
+    });
+    b.dataset.v = p[2];
+    $('estPresets').appendChild(b);
+  });
+  RATES.forEach(function(r){
+    var l = document.createElement('label'), c = document.createElement('input');
+    c.type = 'checkbox'; c.value = r.id; c.checked = !!r.on;
+    c.addEventListener('change', update);
+    l.appendChild(c); l.appendChild(document.createTextNode(r.label));
+    $('estSvc').appendChild(l);
+  });
+
+  /* ---- Lazy-load Leaflet when the section gets close ---- */
+  function loadLeaflet(){
+    if (loading) return loading;
+    loading = new Promise(function(res, rej){
+      var css = document.createElement('link'); css.rel = 'stylesheet';
+      css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      document.head.appendChild(css);
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      s.onload = function(){ initMap(); res(); };
+      s.onerror = function(){ hint.textContent = 'The map could not load. Pick a size on the right instead.'; rej(); };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); loadLeaflet(); } }, {rootMargin:'500px'});
+    io.observe(sec);
+  } else loadLeaflet();
+
+  function initMap(){
+    L = window.L;
+    map = L.map('estMap', {doubleClickZoom:false, zoomControl:false, maxZoom:21}).setView(CENTER, 11);
+    L.control.zoom({position:'bottomright'}).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom:19, maxZoom:21,
+      attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom:19, maxZoom:21, opacity:.7
+    }).addTo(map);
+    map.on('click', onClick);
+    update();
+  }
+
+  /* ---- Drawing ---- */
+  var DRAW = {color:'#5fd0f5', weight:3, fillColor:'#5fd0f5', fillOpacity:.25, dashArray:'6 6', interactive:false};
+  var DONE = {color:'#3ddc84', weight:3, fillColor:'#3ddc84', fillOpacity:.32, interactive:false};
+
+  function onClick(e){
+    if (pts.length >= 3 && map.latLngToContainerPoint(pts[0]).distanceTo(e.containerPoint) < 18){ finish(); return; }
+    preset = 0;
+    pts.push(e.latlng);
+    dots.push(L.circleMarker(e.latlng, {radius: dots.length ? 5 : 8, color:'#fff', weight:2, fillColor:'#5fd0f5', fillOpacity:1, interactive:false}).addTo(map));
+    redraw(); update();
+  }
+  function redraw(){
+    if (preview){ preview.remove(); preview = null; }
+    if (pts.length >= 2) preview = L.polygon(pts, DRAW).addTo(map);
+  }
+  function finish(){
+    if (pts.length < 3) return;
+    var p = L.polygon(pts, DONE).addTo(map); p._pts = pts.slice();
+    done.push(p);
+    dots.forEach(function(d){ d.remove(); }); dots = []; pts = []; redraw(); update();
+  }
+  function undo(){
+    if (pts.length){ pts.pop(); dots.pop().remove(); }
+    else if (done.length){ done.pop().remove(); }
+    redraw(); update();
+  }
+  function clearShapes(){
+    done.forEach(function(p){ p.remove(); }); dots.forEach(function(d){ d.remove(); });
+    done = []; dots = []; pts = []; if (map) redraw();
+  }
+
+  /* Area of a small lat/lng polygon in sq ft (local flat projection + shoelace). */
+  function sqft(ll){
+    var R = 6378137, rad = Math.PI / 180, lat0 = 0;
+    ll.forEach(function(p){ lat0 += p.lat; }); lat0 = lat0 / ll.length * rad;
+    var a = 0;
+    for (var i = 0, j = ll.length - 1; i < ll.length; j = i++){
+      var xi = ll[i].lng * rad * R * Math.cos(lat0), yi = ll[i].lat * rad * R;
+      var xj = ll[j].lng * rad * R * Math.cos(lat0), yj = ll[j].lat * rad * R;
+      a += xj * yi - xi * yj;
+    }
+    return Math.abs(a / 2) * 10.7639;
+  }
+  function total(){
+    if (preset) return preset;
+    var t = 0;
+    done.forEach(function(p){ t += sqft(p._pts); });
+    if (pts.length >= 3) t += sqft(pts);
+    return Math.round(t / 50) * 50;
+  }
+
+  /* ---- Pricing + UI ---- */
+  function r5(n){ return Math.round(n / 5) * 5; }
+  function range(r, a){
+    var raw = Math.max(r.min, r.base + r.perK * a / 1000);
+    return [r5(Math.max(r.min, raw * (1 - RANGE))), r5(Math.max(r.min * (1 + RANGE), raw * (1 + RANGE)))];
+  }
+  function fmt(n){ return n.toLocaleString('en-US'); }
+
+  function update(){
+    var a = total();
+    $('estSqft').textContent = fmt(a);
+    $('estFinish').disabled = pts.length < 3;
+    $('estUndo').disabled = !pts.length && !done.length;
+    $('estClear').disabled = !pts.length && !done.length;
+    var pb = $('estPresets').children;
+    for (var i = 0; i < pb.length; i++) pb[i].classList.toggle('on', +pb[i].dataset.v === preset);
+
+    hint.textContent = !map ? 'Loading map…'
+      : pts.length === 0 && !done.length ? 'Find your address, then tap the corners of your lawn.'
+      : pts.length && pts.length < 3 ? 'Keep tapping around the edge of the lawn.'
+      : pts.length >= 3 ? 'Tap the first point or press Finish to close the shape.'
+      : 'Nice. Tap to add another section, like the backyard.';
+
+    var picked = RATES.filter(function(r){ return $('estSvc').querySelector('input[value="' + r.id + '"]').checked; });
+    var out = $('estResult'), send = $('estSend');
+    out.innerHTML = '';
+    var lines = [];
+    if (!a){
+      out.appendChild(msg('Measure your lawn on the map or pick a size to see prices.'));
+    } else if (a > MAX_SQFT){
+      out.appendChild(msg('That is a big property. We will price this one personally. Send it over and we will get you a quote.'));
+      lines.push('Large property, please quote');
+    } else if (!picked.length){
+      out.appendChild(msg('Pick at least one service.'));
+    } else {
+      picked.forEach(function(r){
+        var p = range(r, a), row = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b');
+        row.className = 'est-row'; s.textContent = r.label;
+        b.textContent = '$' + p[0] + '–$' + p[1];
+        var u = document.createElement('small'); u.textContent = r.unit; b.appendChild(u);
+        row.appendChild(s); row.appendChild(b); out.appendChild(row);
+        lines.push(r.label + ': $' + p[0] + '-$' + p[1] + ' ' + r.unit);
+      });
+    }
+    var ok = a > 0 && (lines.length > 0);
+    send.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    if (ok){
+      var c = mapPoint();
+      var body = "Hi, I used the price estimator on your website.\n" +
+        (address ? 'Address: ' + address + '\n' : 'Address: \n') +
+        'Lawn area: about ' + fmt(a) + ' sq ft' + (preset ? ' (picked a size)' : ' (measured on map)') + '\n' +
+        lines.join('\n') + (c ? '\nMap: https://maps.google.com/?q=' + c : '') +
+        '\nCan you confirm the price?';
+      send.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(body);
+    } else send.href = '#';
+  }
+  function msg(t){ var p = document.createElement('p'); p.className = 'est-empty'; p.textContent = t; return p; }
+  function mapPoint(){
+    var src = done.length ? done[0]._pts : pts.length ? pts : null;
+    if (!src) return '';
+    var la = 0, ln = 0; src.forEach(function(p){ la += p.lat; ln += p.lng; });
+    return (la / src.length).toFixed(6) + ',' + (ln / src.length).toFixed(6);
+  }
+
+  /* ---- Address search: OpenStreetMap Nominatim, Photon as a backup. On submit only. ---- */
+  function geocode(qy){
+    var enc = encodeURIComponent(qy);
+    return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=' + VIEWBOX + '&q=' + enc)
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(res){ if (!res.length) throw 0; return [+res[0].lat, +res[0].lon]; })
+      .catch(function(){
+        return fetch('https://photon.komoot.io/api/?limit=1&lat=' + CENTER[0] + '&lon=' + CENTER[1] + '&q=' + enc)
+          .then(function(r){ return r.json(); })
+          .then(function(g){ var f = g.features && g.features[0]; return f ? [f.geometry.coordinates[1], f.geometry.coordinates[0]] : null; });
+      });
+  }
+  $('estSearch').addEventListener('submit', function(e){
+    e.preventDefault();
+    var qy = $('estAddr').value.trim();
+    if (!qy) return;
+    status.textContent = 'Looking up your address…';
+    loadLeaflet().then(function(){
+      return geocode(qy);
+    }).then(function(hit){
+      if (!hit){ status.textContent = "We couldn't find that address. Try adding the city, like “Brandon, FL”."; return; }
+      address = qy;
+      map.setView(hit, 20);
+      status.textContent = 'Found it. Now tap the corners of your lawn on the map.';
+    }).catch(function(){ status.textContent = 'Search is not available right now. Drag the map to your home or pick a size.'; });
+  });
+  $('estLocate').addEventListener('click', function(){
+    if (!navigator.geolocation){ status.textContent = 'Location is not available on this device.'; return; }
+    status.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      loadLeaflet().then(function(){
+        map.setView([pos.coords.latitude, pos.coords.longitude], 20);
+        status.textContent = 'Found you. Tap the corners of your lawn on the map.';
+      });
+    }, function(){ status.textContent = "We couldn't get your location. Type your address instead."; }, {enableHighAccuracy:true, timeout:10000});
+  });
+
+  $('estFinish').addEventListener('click', finish);
+  $('estUndo').addEventListener('click', undo);
+  $('estClear').addEventListener('click', function(){ clearShapes(); update(); });
+  $('estSend').addEventListener('click', function(e){ if (this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+  update();
+})();
+</script>
+
+<!-- Chat assistant: scripted answers, runs fully in the browser -->
+<section class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with 1st Call Lawn Maintenance">
+  <header class="chat-head">
+    <span class="brand-badge chat-av" aria-hidden="true">1st<i></i></span>
+    <div class="chat-who"><strong>1st Call Assistant</strong><span>Online · replies instantly</span></div>
+    <button class="chat-icon-btn" id="chatRestart" type="button" aria-label="Start over" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button class="chat-icon-btn" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="sr-only" id="chatSr" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" type="text" maxlength="300" placeholder="Ask about your lawn or sprinklers…" aria-label="Type your question">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button>
+  </form>
+  <p class="chat-note">Prefer a person? Call <a href="tel:+18135707804">(813) 570-7804</a></p>
+</section>
+<button class="chat-launch" id="chatLaunch" type="button" aria-controls="chatPanel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 7.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm4 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm4 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+  <span class="chat-launch-txt">Lawn trouble? Ask us</span>
+  <span class="pulse" aria-hidden="true"></span>
+</button>
+
+<script>
+(function(){
+  var PHONE = '+18135707804', PHONE_TXT = '(813) 570-7804';
+  function sms(body){ return 'sms:' + PHONE + '?&body=' + encodeURIComponent(body); }
+  var TEL = 'tel:' + PHONE;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var panel = document.getElementById('chatPanel'), launch = document.getElementById('chatLaunch'),
+      log = document.getElementById('chatLog'), sr = document.getElementById('chatSr'),
+      form = document.getElementById('chatForm'), input = document.getElementById('chatInput');
+  var q = {}, started = false, busy = false, lastText = '', runId = 0;
+
+  /* ---------- Conversation script ---------- */
+  var START = [
+    {label:'My lawn has brown or dry spots', go:'brown'},
+    {label:'My sprinklers are acting up', go:'sprinkler'},
+    {label:'Get a free quote', go:'quote'},
+    {label:'Services, area, and prices', go:'info'}
+  ];
+  var PHOTO = {label:'Text us a photo', href:function(){ return sms("Hi, here's a photo of my yard. Can you tell me what's wrong?"); }};
+  var AFTER = [{label:'Get a free quote for this', go:'quote_type', primary:true}, PHOTO, {label:'Ask something else', go:'menu'}];
+  var BACK = [{label:'Get a free quote', go:'quote', primary:true}, {label:'Ask something else', go:'menu'}];
+
+  var N = {
+    start:{say:["Hi, I'm the 1st Call assistant.", "I can help you figure out what's wrong with your lawn or sprinklers, or get a free quote started. What's going on?"], opts:START},
+    menu:{say:["Sure. What else can I help with?"], opts:START},
+    greet:{say:["Hi there! What can I help you with today?"], opts:START},
+    thanks:{say:["You're welcome! Anything else I can help with?"], opts:START},
+
+    /* Lawn diagnosis */
+    brown:{say:["Let's narrow it down. Where are the brown or dry spots?"], opts:[
+      {label:'Near or between sprinkler heads', go:'brown_heads'},
+      {label:'One whole section of the yard', go:'spr_zone'},
+      {label:'Thin or pale all over', go:'svc_fert'},
+      {label:"I'm not sure", go:'brown_unsure'}]},
+    brown_heads:{set:{service:'Sprinkler repair (dry spots near heads)'}, say:[
+      "That pattern usually points to the sprinklers, not the grass.",
+      "The most common causes are a broken or clogged head, a head that's tilted or sunk below the grass, or low pressure so the spray doesn't reach.",
+      "That's a quick fix for us: we find the bad heads and repair them."], opts:AFTER},
+    brown_unsure:{say:[
+      "No problem. Here's a quick test you can do:",
+      {list:["Run each zone for a minute or two and watch.","Look for heads that don't pop up, spray sideways, or barely mist.","Check for puddles or soggy spots, which can mean a leak."]},
+      "Or just send us a photo of the yard and we'll tell you what we see."], opts:[{label:'Get a free quote', go:'quote', primary:true}, PHOTO, {label:'Ask something else', go:'menu'}]},
+
+    /* Sprinkler diagnosis */
+    sprinkler:{say:["Got it. What are the sprinklers doing?"], opts:[
+      {label:'Leaking or shooting a geyser', go:'spr_leak'},
+      {label:"A zone won't turn on", go:'spr_zone'},
+      {label:'Running at the wrong times', go:'spr_timer'},
+      {label:"Heads won't pop up", go:'spr_heads'},
+      {label:'Weak or no water (well)', go:'spr_pump'}]},
+    spr_leak:{set:{service:'Sprinkler leak repair'}, say:[
+      "A geyser or a soggy spot usually means a broken head or a cracked line.",
+      "It's worth fixing soon: it wastes water, raises your bill, and can leave other parts of the lawn dry.",
+      "If it's gushing, turn the system off at the controller until it's repaired."], opts:AFTER},
+    spr_zone:{set:{service:'Valve / controller repair (zone not working)'}, say:[
+      "When one whole section dries out, that zone often isn't turning on.",
+      "Usually it's a stuck or failed valve, a wiring problem, or the controller skipping that zone.",
+      "We repair valves and controllers, so we can track it down."], opts:AFTER},
+    spr_timer:{set:{service:'Controller reprogramming'}, say:[
+      "That's usually the controller program: wrong days, extra start times, or a reset after a power outage.",
+      "We can reprogram it so it waters on your allowed days and the right amount for each zone."], opts:AFTER},
+    spr_heads:{set:{service:'Sprinkler head repair'}, say:[
+      "Heads that won't pop up are usually clogged with dirt, broken inside, or the zone doesn't have enough pressure.",
+      "We replace or clean the heads and check the pressure while we're there."], opts:AFTER},
+    spr_pump:{set:{service:'Well pump repair'}, say:[
+      "If you're on a well and pressure drops or nothing comes out, the pump is a likely suspect.",
+      "Common causes are a bad pressure switch, a pump that lost its prime, or a pump wearing out.",
+      "We work on both shallow and deep well pumps."], opts:AFTER},
+
+    /* Info */
+    info:{say:["Happy to help. What would you like to know?"], opts:[
+      {label:'What services do you offer?', go:'svc'},
+      {label:'What areas do you cover?', go:'area'},
+      {label:'How much does it cost?', go:'price'},
+      {label:'Do you do commercial properties?', go:'commercial'},
+      {label:'Watering tips for my lawn', go:'water'}]},
+    svc:{say:["Here's what 1st Call takes care of:",
+      {list:['Sprinkler and irrigation repair','Valves, controllers, and well pumps','Lawn mowing, edging, and trimming','Fertilization and core aeration']},
+      "All of it for homes and businesses across the Tampa area."], opts:BACK},
+    svc_mow:{set:{service:'Lawn maintenance (mowing, edging, trimming)'}, say:[
+      "Yes, we do regular lawn maintenance: mowing, edging, and trimming that keeps the property neat.",
+      "Want a free quote for your yard?"], opts:[{label:'Yes, get a quote', go:'quote_type', primary:true}, {label:'Ask something else', go:'menu'}]},
+    svc_fert:{set:{service:'Fertilization and aeration'}, say:[
+      "If the sprinklers run fine but the lawn looks thin or pale, the grass is usually hungry or the soil is packed down, so water runs off instead of soaking in.",
+      "Fertilization and core aeration fix that by getting water and nutrients to the roots."], opts:AFTER},
+    area:{say:["We cover Tampa, Brandon, Riverview, Lutz, and Wesley Chapel.",
+      "Somewhere nearby? Text us your address and we'll let you know if we come to you."],
+      opts:[{label:'Get a free quote', go:'quote', primary:true}, {label:'Text us your address', href:function(){ return sms("Hi, do you service my area? My address is: "); }}, {label:'Ask something else', go:'menu'}]},
+    price:{say:["Every yard is different, so the price depends on what needs fixing and the size of the property.",
+      "Quotes are free, and you get a clear price before any work starts. No obligation.",
+      "Want a ballpark right now? You can measure your yard on our satellite map and see a price range instantly."],
+      opts:[{label:'Measure my yard on the map', href:'#estimate', primary:true}, {label:'Get a free quote', go:'quote'}, {label:'Ask something else', go:'menu'}]},
+    commercial:{say:["Yes. We handle sprinkler repair and lawn care for businesses and commercial properties as well as homes, from one yard to a whole property."], opts:BACK},
+    water:{say:["A few rules of thumb for Tampa lawns:",
+      {list:['Water early in the morning, so less is lost to the heat and the grass dries before night.','Water deeply and less often instead of a little every day. Deeper roots handle Florida summers better.','Stick to your county’s assigned watering days.','Skip a cycle after a good soaking rain.']},
+      "If some spots stay dry even when you follow that, it's usually the sprinklers. Want help figuring it out?"],
+      opts:[{label:'Yes, I have dry spots', go:'brown', primary:true}, {label:'Ask something else', go:'menu'}]},
+
+    /* Quote flow */
+    quote:{say:["Let's get your free quote started. What do you need done?"], opts:[
+      {label:'Sprinkler repair', set:{service:'Sprinkler repair'}, go:'quote_type'},
+      {label:'Valves, controller, or pump', set:{service:'Valve / controller / pump repair'}, go:'quote_type'},
+      {label:'Lawn maintenance', set:{service:'Lawn maintenance'}, go:'quote_type'},
+      {label:'Fertilization and aeration', set:{service:'Fertilization and aeration'}, go:'quote_type'},
+      {label:'Not sure yet', set:{service:'Not sure yet'}, go:'quote_type'}]},
+    quote_type:{say:["Is this for a home or a business?"], opts:[
+      {label:'Home', set:{type:'Home'}, go:'quote_city'},
+      {label:'Business', set:{type:'Business'}, go:'quote_city'}]},
+    quote_city:{say:["And which area are you in?"], opts:[
+      {label:'Tampa', set:{city:'Tampa'}, go:'quote_done'},
+      {label:'Brandon', set:{city:'Brandon'}, go:'quote_done'},
+      {label:'Riverview', set:{city:'Riverview'}, go:'quote_done'},
+      {label:'Lutz', set:{city:'Lutz'}, go:'quote_done'},
+      {label:'Wesley Chapel', set:{city:'Wesley Chapel'}, go:'quote_done'},
+      {label:'Somewhere else', set:{city:''}, go:'quote_done'}]},
+    quote_done:{say:function(){
+      return [
+        q.city ? ('Great, ' + q.city + ' is in our service area.') : "We may still cover your area. Add your address to the text and we'll let you know.",
+        "Here's your request:",
+        {rows:[['Service', q.service || 'Not sure yet'], ['Property', q.type || '-'], ['Area', q.city || 'Other']]},
+        "Tap below to send it as a text. Add your address (and a photo if you can) and we'll put together your free quote."
+      ];
+    }, opts:function(){
+      var body = "Hi, I'd like a free quote.\nService: " + (q.service || 'Not sure yet') +
+                 "\nProperty: " + (q.type || '') + "\nArea: " + (q.city || 'Other') + "\nAddress: ";
+      return [{label:'Text this request to us', href:sms(body), primary:true}, {label:'Call ' + PHONE_TXT, href:TEL}, {label:'Ask something else', go:'menu'}];
+    }},
+
+    unknown:{say:["Good question. That one is best answered by our team directly.", "Send it as a text and we'll get back to you, or pick one of these:"],
+      opts:function(){ return [{label:'Text this question to us', href:sms('Hi, I have a question: ' + lastText), primary:true},
+        {label:'My lawn has brown spots', go:'brown'}, {label:'Sprinkler problem', go:'sprinkler'}, {label:'Get a free quote', go:'quote'}]; }}
+  };
+
+  /* ---------- Free-text matching (keyword rules, first match wins) ---------- */
+  var RULES = [
+    [/thank/i, 'thanks'],
+    [/(price|cost|how much|charge|rates?\b|expensive|cheap|afford)/i, 'price'],
+    [/(quote|estimate|appointment|come out|schedule a|book|hire)/i, 'quote'],
+    [/(leak|geyser|gush|puddle|soggy|flood|water bill|broken pipe|cracked)/i, 'spr_leak'],
+    [/(timer|controller|clock|program|wrong time|runs at night|keeps running)/i, 'spr_timer'],
+    [/(pump|\bwell\b|pressure)/i, 'spr_pump'],
+    [/(pop.?up|clog|\bheads?\b|nozzle)/i, 'spr_heads'],
+    [/(\bzones?\b|valve)/i, 'spr_zone'],
+    [/(brown|dry|dead|dying|yellow|patch|spots?\b|bare|burn)/i, 'brown'],
+    [/(sprinkler|irrigation|system)/i, 'sprinkler'],
+    [/(fertili|aerat|feed|weed|nutrient|thin|pale)/i, 'svc_fert'],
+    [/(mow|edg|trim|cut|grass length|overgrown)/i, 'svc_mow'],
+    [/(commercial|business|hoa|office|apartment|property manag|church|plaza)/i, 'commercial'],
+    [/(area|serve|near me|location|tampa|brandon|riverview|lutz|wesley|zip|come to|do you go)/i, 'area'],
+    [/(water(ing)?|how often|how long)/i, 'water'],
+    [/(service|offer|what do you do|help with)/i, 'svc']
+  ];
+  function match(t){
+    if (/^(hi|hello|hey|hiya|yo|good (morning|afternoon|evening))\b/i.test(t) && t.split(/\s+/).length <= 3) return 'greet';
+    for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(t)) return RULES[i][1];
+    return 'unknown';
+  }
+
+  /* ---------- Rendering ---------- */
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function scroll(){ log.scrollTop = log.scrollHeight; }
+  function announce(t){ sr.textContent = t; }
+
+  function typing(ms, id){
+    var t = el('div', 'msg bot typing'); t.innerHTML = '<span></span><span></span><span></span>';
+    log.appendChild(t); scroll();
+    return wait(reduce ? 120 : ms).then(function(){ t.remove(); return id === runId; });
+  }
+  function botSay(text, id){
+    return typing(380 + Math.min(text.length * 10, 950), id).then(function(alive){
+      if (!alive) return false;
+      var m = el('div', 'msg bot'); log.appendChild(m); announce(text);
+      if (reduce){ m.textContent = text; scroll(); return true; }
+      return new Promise(function(res){
+        var i = 0;
+        (function step(){
+          if (id !== runId) return res(false);
+          i = Math.min(text.length, i + 3); m.textContent = text.slice(0, i); scroll();
+          if (i < text.length) setTimeout(step, 16); else setTimeout(function(){ res(true); }, 140);
+        })();
+      });
+    });
+  }
+  function addCard(c, id){
+    return typing(500, id).then(function(alive){
+      if (!alive) return false;
+      var box = el('div', 'chat-card');
+      if (c.list){ var ul = el('ul'); c.list.forEach(function(x){ ul.appendChild(el('li', null, x)); }); box.appendChild(ul); announce(c.list.join('. ')); }
+      if (c.rows){ var dl = el('dl'); c.rows.forEach(function(r){ dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1])); }); box.appendChild(dl); }
+      log.appendChild(box); scroll(); return wait(160).then(function(){ return true; });
+    });
+  }
+  function clearOpts(){ var o = log.querySelectorAll('.chat-opts'); for (var i = 0; i < o.length; i++) o[i].remove(); }
+  function showOpts(opts){
+    if (!opts || !opts.length) return;
+    var w = el('div', 'chat-opts');
+    opts.forEach(function(o){
+      var b;
+      if (o.href){
+        b = el('a', 'chat-opt', o.label); b.href = typeof o.href === 'function' ? o.href() : o.href;
+        if (b.getAttribute('href').charAt(0) === '#') b.addEventListener('click', function(){ panel.classList.remove('open'); launch.setAttribute('aria-expanded', 'false'); });
+      }
+      else { b = el('button', 'chat-opt', o.label); b.type = 'button'; b.addEventListener('click', function(){ pick(o); }); }
+      if (o.primary) b.classList.add('primary');
+      w.appendChild(b);
+    });
+    log.appendChild(w); scroll();
+  }
+  function userSay(t){ log.appendChild(el('div', 'msg user', t)); scroll(); }
+  function pick(o){
+    if (busy) return;
+    clearOpts(); userSay(o.label);
+    if (o.set) for (var k in o.set) q[k] = o.set[k];
+    run(o.go);
+  }
+
+  function run(key){
+    var n = N[key] || N.unknown, id = ++runId;
+    busy = true;
+    if (n.set) for (var k in n.set) q[k] = n.set[k];
+    var lines = typeof n.say === 'function' ? n.say() : n.say;
+    var p = Promise.resolve(true);
+    lines.forEach(function(l){
+      p = p.then(function(alive){ if (!alive) return false; return typeof l === 'string' ? botSay(l, id) : addCard(l, id); });
+    });
+    return p.then(function(alive){
+      if (!alive) return;
+      busy = false;
+      showOpts(typeof n.opts === 'function' ? n.opts() : n.opts);
+    });
+  }
+
+  /* ---------- Open / close / input ---------- */
+  function open(){
+    panel.classList.add('open'); launch.setAttribute('aria-expanded', 'true');
+    if (!started){ started = true; run('start'); }
+    if (window.matchMedia('(min-width:761px)').matches) setTimeout(function(){ input.focus(); }, 60);
+  }
+  function close(){ panel.classList.remove('open'); launch.setAttribute('aria-expanded', 'false'); launch.focus(); }
+  launch.addEventListener('click', function(){ panel.classList.contains('open') ? close() : open(); });
+  document.getElementById('chatClose').addEventListener('click', close);
+  document.getElementById('chatRestart').addEventListener('click', function(){
+    runId++; log.innerHTML = ''; q = {}; busy = false; run('start');
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = input.value.trim();
+    if (!t) return;
+    if (busy){ runId++; busy = false; }   // new question interrupts the current answer
+    input.value = ''; lastText = t;
+    clearOpts(); userSay(t);
+    run(match(t));
+  });
+})();
+</script>
 
 </body>
 </html>
