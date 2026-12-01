@@ -65,11 +65,15 @@ p{margin:0}
 .brand-mark{width:44px;height:44px;flex:none}
 .brand-name{font-family:var(--display);font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.01em}
 .brand-sub{display:block;font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grass);margin-top:5px}
-.nav{display:flex;align-items:center;gap:28px}
-.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,30px)}
+.nav a{position:relative;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--grass);transform:scaleX(0);transition:transform .2s}
 .nav a:hover{color:var(--grass)}
+.nav a:hover::after{transform:scaleX(1)}
 .header-call{min-height:48px;padding:10px 20px;font-size:17px;white-space:nowrap}
-@media (max-width:900px){.nav{display:none}}
+/* Mid widths: drop the long tagline under the logo so the menu has room */
+@media (max-width:1180px){.site-header .brand-sub{display:none}}
+@media (max-width:980px){.nav{display:none}.site-header .brand-sub{display:block}}
 @media (max-width:560px){.header-call span{display:none}.header-call{padding:10px 14px}.brand-name{font-size:20px}}
 
 /* Hero */
@@ -297,11 +301,10 @@ p{margin:0}
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#estimate">Price estimate</a>
+      <a href="#estimate">Pricing</a>
       <a href="#work">Our work</a>
       <a href="#story">About</a>
       <a href="#area">Service area</a>
-      <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-primary header-call" href="tel:+18135707804" aria-label="Call (813) 570-7804">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1l-2.220 2.200Z"/></svg>
@@ -512,6 +515,10 @@ p{margin:0}
   var PHONE = '+18135707804';
   var CENTER = [27.95, -82.46];          // Tampa
   var VIEWBOX = '-82.95,28.45,-81.95,27.55'; // search bias: Tampa Bay area
+  /* Satellite tiles. REQUIRED BEFORE LAUNCH: paste an API key from a free ArcGIS Location Platform
+     account (location.arcgis.com, 2M free tiles/month). Without a key the map falls back to Esri's
+     public endpoint, which Esri only allows for its own customers, so use that for previews only. */
+  var ESRI_API_KEY = '';
 
   var $ = function(id){ return document.getElementById(id); };
   var sec = $('estimate'), hint = $('estHint'), status = $('estStatus');
@@ -561,11 +568,17 @@ p{margin:0}
     L = window.L;
     map = L.map('estMap', {doubleClickZoom:false, zoomControl:false, maxZoom:21}).setView(CENTER, 11);
     L.control.zoom({position:'bottomright'}).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    var host = ESRI_API_KEY ? 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/' : 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    var key = ESRI_API_KEY ? '?token=' + encodeURIComponent(ESRI_API_KEY) : '';
+    L.tileLayer(host + 'World_Imagery/MapServer/tile/{z}/{y}/{x}' + key, {
       maxNativeZoom:19, maxZoom:21,
-      attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+      attribution:'Powered by <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> | Imagery: Esri, Maxar, Earthstar Geographics | Search: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+    /* Street names on top of the imagery (with a key: Esri Static Basemap Tiles, 512px tiles) */
+    if (ESRI_API_KEY) L.tileLayer('https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1/arcgis/imagery/labels/static/tile/{z}/{y}/{x}' + key, {
+      tileSize:512, zoomOffset:-1, maxNativeZoom:19, maxZoom:21
+    }).addTo(map);
+    else L.tileLayer(host + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
       maxNativeZoom:19, maxZoom:21, opacity:.7
     }).addTo(map);
     map.on('click', onClick);
